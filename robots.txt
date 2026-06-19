@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://austina367.github.io/m-portal-leyu-com-cn/sitemap.xml

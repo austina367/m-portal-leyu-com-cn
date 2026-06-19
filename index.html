@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>乐鱼体育 · 信息速览与延伸阅读</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+      background: linear-gradient(145deg, #fce4b8 0%, #fcd4a0 30%, #f5c27b 70%, #eeb96a 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2.5rem 1.5rem;
+      line-height: 1.6;
+      color: #2d2419;
+    }
+    .page-wrapper {
+      max-width: 960px;
+      width: 100%;
+    }
+    /* 主卡片 */
+    .hero-card {
+      background: #fffcf7;
+      border-radius: 40px;
+      padding: 2.8rem 2.8rem 2.5rem;
+      box-shadow: 0 16px 40px -12px rgba(130, 70, 20, 0.25), 0 4px 12px rgba(0,0,0,0.04);
+      transition: box-shadow 0.25s ease;
+      margin-bottom: 2rem;
+    }
+    .hero-card:hover {
+      box-shadow: 0 20px 48px -10px rgba(120, 60, 15, 0.30);
+    }
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #4d2e16;
+      border-left: 6px solid #e28d4a;
+      padding-left: 1.2rem;
+      margin-bottom: 1.4rem;
+      line-height: 1.3;
+    }
+    .subhead {
+      font-size: 1.05rem;
+      color: #5f4030;
+      background: #f9ecd9;
+      display: inline-block;
+      padding: 0.2rem 1.4rem;
+      border-radius: 40px;
+      font-weight: 450;
+      margin-bottom: 1.8rem;
+    }
+    p {
+      margin-bottom: 1.2rem;
+    }
+    .intro-summary {
+      background: #faf2e6;
+      padding: 1.2rem 1.6rem;
+      border-radius: 28px;
+      margin: 1.8rem 0 1.4rem;
+      font-size: 1rem;
+    }
+    .highlight-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+      margin: 2rem 0 1.6rem;
+    }
+    @media (max-width: 580px) {
+      .highlight-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-card {
+        padding: 2rem 1.5rem;
+      }
+      h1 {
+        font-size: 1.8rem;
+        padding-left: 0.9rem;
+      }
+    }
+    .highlight-item {
+      background: #f7ede0;
+      border-radius: 24px;
+      padding: 1.2rem 1.4rem;
+      transition: background 0.2s;
+    }
+    .highlight-item:hover {
+      background: #efe0cd;
+    }
+    .highlight-item strong {
+      display: block;
+      font-size: 1.1rem;
+      color: #7a4a28;
+      margin-bottom: 0.25rem;
+    }
+    .highlight-item span {
+      font-size: 0.95rem;
+      color: #3f2f1e;
+    }
+    .usage-scenario {
+      background: #fcf5e8;
+      border-radius: 28px;
+      padding: 1.3rem 1.8rem;
+      margin: 1.8rem 0;
+    }
+    .usage-scenario h3 {
+      font-weight: 550;
+      color: #6d422a;
+      margin-bottom: 0.6rem;
+      font-size: 1.1rem;
+    }
+    .usage-scenario ul {
+      list-style: none;
+      padding-left: 0;
+    }
+    .usage-scenario li {
+      padding: 0.35rem 0 0.35rem 1.8rem;
+      position: relative;
+    }
+    .usage-scenario li::before {
+      content: "▹";
+      position: absolute;
+      left: 0;
+      color: #c77d40;
+      font-weight: 600;
+    }
+    .faq-mini {
+      background: #f6ead9;
+      border-radius: 28px;
+      padding: 1.2rem 1.8rem;
+      margin: 1.6rem 0 2rem;
+    }
+    .faq-mini details {
+      margin: 0.4rem 0;
+      border-bottom: 1px solid #e2d0b6;
+      padding: 0.6rem 0;
+    }
+    .faq-mini details:last-of-type {
+      border-bottom: none;
+    }
+    .faq-mini summary {
+      font-weight: 500;
+      color: #623d26;
+      cursor: pointer;
+      padding: 0.1rem 0;
+    }
+    .faq-mini summary::-webkit-details-marker {
+      color: #b37541;
+    }
+    .faq-mini p {
+      margin: 0.5rem 0 0.2rem 0.8rem;
+      color: #3e2d1f;
+    }
+    .link-button-wrapper {
+      text-align: center;
+      margin: 2.2rem 0 0.6rem;
+    }
+    .inline-link {
+      display: inline-block;
+      background: #ffffff;
+      border: 2px solid #d89b63;
+      border-radius: 60px;
+      padding: 0.7rem 2.2rem;
+      font-size: 1.1rem;
+      font-weight: 550;
+      color: #4d2e16;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 8px rgba(150, 80, 20, 0.08);
+    }
+    .inline-link:hover {
+      background: #e9d5bb;
+      border-color: #be7a40;
+      box-shadow: 0 6px 14px rgba(140, 65, 10, 0.18);
+      transform: scale(1.02);
+    }
+    .footnote {
+      font-size: 0.9rem;
+      text-align: center;
+      color: #5d4535;
+      padding-top: 1.8rem;
+      border-top: 1px solid #ddcbb6;
+      margin-top: 1rem;
+    }
+    .footnote a {
+      color: #6d3f1f;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+    }
+    .footnote a:hover {
+      color: #a3602a;
+    }
+    .read-more-tip {
+      background: #f8efe0;
+      border-radius: 30px;
+      padding: 1.2rem 1.8rem;
+      margin: 1.6rem 0 0;
+    }
+    .read-more-tip p {
+      margin-bottom: 0.3rem;
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrapper">
+  <div class="hero-card">
+
+    <h1>乐鱼体育 · 查询与对照</h1>
+    <div class="subhead">日常速览 · 延伸阅读</div>
+
+    <p style="font-size:1.05rem;">
+      <strong>乐鱼体育</strong> 为体育信息与赛事数据查阅提供了一种简洁的聚合方式。从赛事日历、球队阵容到历史对阵记录，页面围绕查询效率和信息密度进行组织，帮助使用者快速定位需要对照的内容，而非在多重菜单中反复跳转。
+    </p>
+
+    <div class="intro-summary">
+      <strong>📋 摘要</strong> · 以赛事为中心的信息面板，支持按联赛、日期、队伍筛选；同时提供近期焦点战的数据摘要与延伸阅读入口，适合赛前分析、赛后复盘以及日常资讯浏览。
+    </div>
+
+    <!-- 亮点 grid -->
+    <div class="highlight-grid">
+      <div class="highlight-item">
+        <strong>⏱ 快速对照</strong>
+        <span>同一页面内并列展示主客队近期战绩、得失球、交锋记录，减少页面切换。</span>
+      </div>
+      <div class="highlight-item">
+        <strong>📊 数据密度</strong>
+        <span>关键指标（控球率、射门、犯规、红黄牌）以简约卡片呈现，一目了然。</span>
+      </div>
+      <div class="highlight-item">
+        <strong>🔍 延伸阅读</strong>
+        <span>每场比赛附带战术分析、赛后长文及数据解读，供深度参考。</span>
+      </div>
+      <div class="highlight-item">
+        <strong>📱 响应布局</strong>
+        <span>移动端与桌面端均保持清晰的信息层级，操作区域符合单手习惯。</span>
+      </div>
+    </div>
+
+    <!-- 使用建议 -->
+    <div class="usage-scenario">
+      <h3>📌 使用建议</h3>
+      <ul>
+        <li>日常查询：利用顶部筛选器选择联赛或日期，快速浏览当日赛程与即时比分。</li>
+        <li>赛前对照：打开对阵双方的历史交锋面板，对比近期状态与伤病名单。</li>
+        <li>延伸阅读：每场比赛详情页下方配有专栏文章、数据图表及视频集锦链接。</li>
+        <li>多端同步：登录同一账户后，个人关注赛事与收藏文章在手机、平板、电脑间同步。</li>
+      </ul>
+    </div>
+
+    <!-- 小问答 / FAQ 摘要 -->
+    <div class="faq-mini">
+      <h3 style="font-weight:550; color:#623d26; margin-bottom:0.2rem;">❓ 常见疑问摘要</h3>
+      <details>
+        <summary>乐鱼体育的数据来源可靠吗？</summary>
+        <p>平台主要整合公开赛事数据与授权内容，并标注数据源类型（官方、第三方统计、媒体汇总），使用者可自行交叉比对。</p>
+      </details>
+      <details>
+        <summary>需要注册才能浏览所有页面吗？</summary>
+        <p>基础赛事日程与比分无需登录即可查阅；收藏、深度文章及个性化推送需注册免费账户。</p>
+      </details>
+      <details>
+        <summary>移动端与桌面端功能是否一致？</summary>
+        <p>核心查询与对照功能完全一致，移动端针对小屏优化了卡片堆叠与手势操作。</p>
+      </details>
+    </div>
+
+    <!-- 链接按钮（文本严格等于“乐鱼体育”） -->
+    <div class="link-button-wrapper">
+      <a href="https://m-portal-leyu.com.cn" class="inline-link">乐鱼体育</a>
+    </div>
+
+    <!-- 可信但克制的访问说明 -->
+    <div class="read-more-tip">
+      <p style="font-weight:500; margin-bottom:0.2rem;">🔎 延伸阅读说明</p>
+      <p>上述链接指向 <a href="https://m-portal-leyu.com.cn" style="text-decoration:underline; color:#6d3f1f;">乐鱼体育</a> 首页。该网站以体育信息整合为主，不提供任何投注、博彩或违法服务。页面中的延伸阅读、数据对照等内容均基于公开信息，请使用者根据自身判断进行参考。访问前可阅读网站内的使用条款与隐私说明。</p>
+    </div>
+
+    <div class="footnote">
+      <span>本介绍页仅为信息汇总，不构成任何形式推荐。实际功能以 <a href="https://m-portal-leyu.com.cn">乐鱼体育</a> 页面为准。</span>
+    </div>
+
+  </div><!-- hero-card end -->
+</div>
+</body>
+</html>
